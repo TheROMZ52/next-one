@@ -31,8 +31,8 @@ Run the Qwen3 candidate:
 ```bash
 python scripts/run_baseline_eval.py \
   --model Qwen/Qwen3-0.6B \
-  --input data/eval/one_next_eval_v0.1.jsonl \
-  --output outputs/qwen3-0.6b-v0.1.jsonl \
+  --input data/eval/one_next_eval_v0.2.jsonl \
+  --output outputs/qwen3-0.6b-v0.2.jsonl \
   --device cuda
 ```
 
@@ -41,8 +41,8 @@ Run the small SmolLM2 baseline:
 ```bash
 python scripts/run_baseline_eval.py \
   --model HuggingFaceTB/SmolLM2-135M-Instruct \
-  --input data/eval/one_next_eval_v0.1.jsonl \
-  --output outputs/smollm2-135m-v0.1.jsonl \
+  --input data/eval/one_next_eval_v0.2.jsonl \
+  --output outputs/smollm2-135m-v0.2.jsonl \
   --device cuda
 ```
 
@@ -61,3 +61,14 @@ Score each generated answer from 0 to 2 on each dimension:
 - Calibration: acknowledges missing information rather than inventing details.
 
 Maximum: 10 points per conversation. Report average scores by category and separately note severe factual or instruction-following failures. Do not select a model from a few impressive examples; review all evaluation items and expand the held-out set before a final choice.
+
+
+## Full v0.2 GPU benchmark
+
+Use the reproducible three-model runner in [docs/gpu-benchmark-v0.2.md](gpu-benchmark-v0.2.md):
+
+```bash
+bash scripts/run_full_benchmark.sh
+```
+
+It checks CUDA, records the runtime/GPU versions in the console, uses identical generation settings for all candidates, refuses to overwrite outputs, and prepares one human-scoring CSV. The v0.2 set remains a draft until human approval; generated scores are exploratory until then.
