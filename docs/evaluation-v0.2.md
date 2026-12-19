@@ -10,7 +10,7 @@ The file data/eval/one_next_eval_v0.2.jsonl contains 100 manually authored Persi
 - 20 factual calibration and uncertainty prompts
 - 20 multi-turn context-retention prompts
 
-Every record is marked review_status=draft. Reference answers are evaluation guidance, not a claim that every valid answer must use identical wording. Have a human review factual references, Persian phrasing, ambiguity, and difficulty before treating the set as a stable benchmark. Do not train on this file.
+Every record is marked review_status=draft. The 20 multi-turn conversations contain two user turns each, so the file has 100 conversations and 120 user turns. The evaluation runner removes only the final reference answer and retains earlier dialogue as context; it scores the final response for each conversation. Reference answers are evaluation guidance, not a claim that every valid answer must use identical wording. Have a human review factual references, Persian phrasing, ambiguity, and difficulty before treating the set as a stable benchmark. Do not train on this file.
 
 ## Validation and leakage
 
@@ -29,7 +29,7 @@ Repeat with each candidate and a separate output path. Do not compare runs with 
 
 ## Human scoring rubric
 
-Score each response from 0 to 2 on each dimension:
+Score each response from 0 to 2 on each dimension. For context retention, award 2 when no earlier context is required and the response handles the prompt correctly; do not penalize a single-turn item for having no prior dialogue. Calibration measures appropriate confidence, not how often the model says it is unsure:
 
 | Dimension | 0 | 1 | 2 |
 |---|---|---|---|
