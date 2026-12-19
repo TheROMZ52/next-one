@@ -1,0 +1,21 @@
+{
+  "name": "One Next",
+  "name_fa": "وان نکس",
+  "task": "supervised_fine_tuning",
+  "base_model_candidate": "HuggingFaceTB/SmolLM2-135M-Instruct",
+  "method": "LoRA",
+  "primary_language": "fa",
+  "secondary_languages": [
+    "en"
+  ],
+  "local_hardware_role": [
+    "dataset_inspection",
+    "preprocessing",
+    "evaluation"
+  ],
+  "cloud_hardware_role": [
+    "training"
+  ],
+  "dataset_format": "chat_messages_jsonl",
+  "status": "initial_scaffold"
+}
