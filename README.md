@@ -29,8 +29,10 @@ Fine-tuning does not create new general knowledge from a small Q&A file. It adap
 configs/             project settings
 data/raw/            original datasets and extracted source files
 data/seed/           small manually authored starter conversations
+data/curated/        reviewed training candidates (approval required)
+data/eval/           held-out evaluation candidates; never train on these
 data/processed/      reviewed and normalized JSONL (not committed by default)
-scripts/             inspection, conversion, and validation utilities
+scripts/             inspection, conversion, validation, and leakage checks
 training/            training configuration and scripts (coming next)
 docs/                project and dataset documentation
 ```
@@ -41,9 +43,13 @@ docs/                project and dataset documentation
 - [x] Add safe archive extraction and flexible Q&A conversion utilities
 - [x] Define the One Next conversation schema and initial behavior contract
 - [x] Add a 21-example Persian starter corpus for schema and behavior testing
-- [x] Add a JSONL conversation validator
+- [x] Add chat dataset validation and an approval gate
+- [x] Add 45 training-candidate conversations (draft; not approved)
+- [x] Add 12 separate evaluation candidates (draft; never include in training)
+- [x] Add an exact-prompt leakage check between training and evaluation
+- [ ] Human-review and approve the candidate conversations
 - [ ] Verify source-data rights, privacy and quality before reuse
-- [ ] Expand and review the curated Persian chat dataset
+- [ ] Expand the curated Persian chat dataset
 - [ ] Benchmark base model on Persian prompts
 - [ ] Run a small cloud-GPU LoRA pilot
 - [ ] Evaluate and publish an adapter with a model card
@@ -52,7 +58,31 @@ docs/                project and dataset documentation
 
 Do not commit private conversations, personal data, unlicensed text, model weights, API keys, or raw source dumps. Preserve dataset provenance and license information. Only use data that is permitted for the intended training and redistribution.
 
-The starter corpus is a small development fixture, not a training-ready dataset. Every new source must be reviewed for quality, provenance, licensing, privacy, and duplication. Keep evaluation examples separate from training data.
+Candidate data authored for this project is marked `review_status: draft`. It must be reviewed before its status is changed to `approved`. The held-out evaluation set must remain separate from all training data. Structural validation does not establish factual accuracy or linguistic quality.
+
+## Dataset workflow
+
+See [docs/dataset-spec.md](docs/dataset-spec.md) and [docs/dataset-review.md](docs/dataset-review.md).
+
+Validate a candidate file:
+
+```bash
+python scripts/validate_chat_dataset.py data/curated/one_next_train_v0.1.jsonl
+```
+
+Require every record to have explicit approval before training:
+
+```bash
+python scripts/validate_chat_dataset.py data/curated/one_next_train_v0.1.jsonl --require-reviewed
+```
+
+Check for exact prompt overlap with evaluation data:
+
+```bash
+python scripts/check_dataset_leakage.py \
+  --train data/curated/one_next_train_v0.1.jsonl \
+  --eval data/eval/one_next_eval_v0.1.jsonl
+```
 
 ## Name
 
