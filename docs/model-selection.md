@@ -12,7 +12,7 @@ All three model cards show Apache-2.0 licensing at the time of review. Recheck t
 
 ## Current decision
 
-No base model has been selected yet.
+No base model has been selected yet. A four-prompt CPU smoke test is documented in [docs/persian-baseline-pilot.md](persian-baseline-pilot.md). Qwen3-0.6B was the least weak of the three in that tiny sample, but it still made a serious factual error and is not approved. SmolLM2-135M produced incoherent Persian in the pilot; Qwen2.5-0.5B-Instruct also produced off-topic and factually incorrect answers.
 
 - SmolLM2-135M is useful as a very small baseline, but its documented English focus makes it a weak default for a Persian-first product.
 - Qwen3-0.6B is the leading candidate to benchmark because its model card describes multilingual post-training and multi-turn dialogue. Its parameter count is about 4.4 times the 135M candidate, so it is a deliberate quality-versus-footprint trade-off.
