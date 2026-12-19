@@ -20,7 +20,7 @@ def validate_record(record, line_number, require_reviewed=False):
         return ["record must be a JSON object"]
 
     messages = record.get("messages")
-    if not isinstance(messages, list) or len(messages) < 3:
+    if not isinstance(messages, list) or len(messages) < 2:
         return ["messages must contain at least one user and one assistant message"]
 
     roles = []
