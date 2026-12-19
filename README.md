@@ -96,3 +96,8 @@ Initial slogan: **One Model. One Next Step.**
 ## Persian evaluation benchmark v0.2
 
 A 100-conversation Persian evaluation draft is available at `data/eval/one_next_eval_v0.2.jsonl` (20 examples in each of five categories). All examples remain `draft` pending human review; do not use them for training. See `docs/evaluation-v0.2.md` for validation, model-run commands, and the scoring rubric. Use `scripts/create_score_sheet.py` to prepare human review CSV files and `scripts/summarize_scores.py` to summarize completed scores.
+
+
+## Full GPU benchmark
+
+The three-candidate v0.2 GPU run is prepared in `scripts/run_full_benchmark.sh`. Follow `docs/gpu-benchmark-v0.2.md`; the script requires a CUDA-enabled NVIDIA GPU and writes predictions plus a human-scoring CSV under `outputs/v0.2/`. The v0.2 evaluation records are still drafts and must receive human approval before results are treated as a final model-selection benchmark.
