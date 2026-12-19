@@ -27,24 +27,32 @@ Fine-tuning does not create new general knowledge from a small Q&A file. It adap
 
 ```text
 configs/             project settings
-data/raw/            original datasets (not committed)
-data/processed/      cleaned JSONL (not committed)
-scripts/             inspection and conversion utilities
+data/raw/            original datasets and extracted source files
+data/seed/           small manually authored starter conversations
+data/processed/      reviewed and normalized JSONL (not committed by default)
+scripts/             inspection, conversion, and validation utilities
 training/            training configuration and scripts (coming next)
+docs/                project and dataset documentation
 ```
 
 ## Current status
 
-[ ] Inspect Latifi-ai-mini source schema  
-[ ] Verify source-data rights, privacy and quality  
-[ ] Build a clean Persian chat dataset  
-[ ] Benchmark base model on Persian prompts  
-[ ] Run a small cloud-GPU LoRA pilot  
-[ ] Evaluate and publish an adapter with a model card
+- [x] Inspect Latifi-ai-mini source schema and audit data quality
+- [x] Add safe archive extraction and flexible Q&A conversion utilities
+- [x] Define the One Next conversation schema and initial behavior contract
+- [x] Add a 21-example Persian starter corpus for schema and behavior testing
+- [x] Add a JSONL conversation validator
+- [ ] Verify source-data rights, privacy and quality before reuse
+- [ ] Expand and review the curated Persian chat dataset
+- [ ] Benchmark base model on Persian prompts
+- [ ] Run a small cloud-GPU LoRA pilot
+- [ ] Evaluate and publish an adapter with a model card
 
 ## Data policy
 
 Do not commit private conversations, personal data, unlicensed text, model weights, API keys, or raw source dumps. Preserve dataset provenance and license information. Only use data that is permitted for the intended training and redistribution.
+
+The starter corpus is a small development fixture, not a training-ready dataset. Every new source must be reviewed for quality, provenance, licensing, privacy, and duplication. Keep evaluation examples separate from training data.
 
 ## Name
 
