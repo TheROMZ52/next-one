@@ -43,5 +43,14 @@
     "default_top_k": 20,
     "default_seed": 42,
     "use_reference_answer_as_model_input": false
+  },
+  "pilot_results": {
+    "date": "2026-12-19",
+    "prompts_per_model": 4,
+    "status": "smoke_test_only_not_a_selection",
+    "report": "docs/persian-baseline-pilot.md",
+    "leading_candidate": "Qwen/Qwen3-0.6B",
+    "warning": "Qwen3 showed factual and instruction-following failures; do not fine-tune or ship based on this pilot.",
+    "full_evaluation_required": true
   }
 }
