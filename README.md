@@ -13,7 +13,7 @@ One Next is an experimental Persian-first LLM project. The initial strategy is s
 
 ## Initial model direction
 
-The first candidate is **HuggingFaceTB/SmolLM2-135M-Instruct** for a lightweight pilot. It is not yet a final selection: Persian capability, tokenizer coverage, model-card terms, and compatibility must be evaluated before training. A small model may have limited reasoning and factual ability.
+The smallest baseline is **HuggingFaceTB/SmolLM2-135M-Instruct**, but its official model card says it primarily understands and generates English. **Qwen/Qwen3-0.6B** is the leading multilingual candidate to benchmark, not a final selection: its card reports support for 100+ languages and dialects but does not name Persian explicitly. Compare real Persian outputs and memory use before choosing. See [docs/model-selection.md](docs/model-selection.md).
 
 Fine-tuning does not create new general knowledge from a small Q&A file. It adapts an existing model's behavior and response style. The Latifi-ai-mini data, if suitable and permitted, will be treated only as a small seed dataset.
 
@@ -29,7 +29,7 @@ Fine-tuning does not create new general knowledge from a small Q&A file. It adap
 configs/             project settings
 data/raw/            original datasets and extracted source files
 data/seed/           small manually authored starter conversations
-data/curated/        reviewed training candidates (approval required)
+data/curated/        draft training candidates (approval required)
 data/eval/           held-out evaluation candidates; never train on these
 data/processed/      reviewed and normalized JSONL (not committed by default)
 scripts/             inspection, conversion, validation, and leakage checks
@@ -44,8 +44,9 @@ docs/                project and dataset documentation
 - [x] Define the One Next conversation schema and initial behavior contract
 - [x] Add a 21-example Persian starter corpus for schema and behavior testing
 - [x] Add chat dataset validation and an approval gate
-- [x] Add 45 training-candidate conversations (draft; not approved)
-- [x] Add 12 separate evaluation candidates (draft; never include in training)
+- [x] Add 53 training-candidate conversations, including multi-turn examples (draft; not approved)
+- [x] Add 16 separate evaluation candidates, including multi-turn examples (draft; never include in training)
+- [x] Add model candidate registry and reproducible baseline evaluation runner
 - [x] Add an exact-prompt leakage check between training and evaluation
 - [ ] Human-review and approve the candidate conversations
 - [ ] Verify source-data rights, privacy and quality before reuse
