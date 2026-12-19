@@ -47,6 +47,8 @@ docs/                project and dataset documentation
 - [x] Add 53 training-candidate conversations, including multi-turn examples (draft; not approved)
 - [x] Add 16 separate evaluation candidates, including multi-turn examples (draft; never include in training)
 - [x] Add model candidate registry and reproducible baseline evaluation runner
+- [x] Run a four-prompt CPU smoke test on three small base models and document preliminary failures
+- [ ] Run a full held-out Persian benchmark on a GPU environment
 - [x] Add an exact-prompt leakage check between training and evaluation
 - [ ] Human-review and approve the candidate conversations
 - [ ] Verify source-data rights, privacy and quality before reuse
