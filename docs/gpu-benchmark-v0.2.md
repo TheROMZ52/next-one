@@ -2,6 +2,10 @@
 
 This procedure generates predictions for all 100 held-out conversations with three candidate models. It does not choose a model automatically and does not train anything.
 
+## One-click notebook option
+
+Open [the Google Colab notebook](../notebooks/one_next_benchmark_v0.2_colab.ipynb), choose a GPU runtime, and run the cells in order. It installs the dependencies, verifies CUDA, runs the same benchmark script, and downloads a ZIP containing the predictions and scoring sheet. If GitHub does not offer an Open in Colab shortcut, open Colab and use File → Open notebook → GitHub, then enter this repository and notebook path.
+
 ## Before running
 
 - Use a CUDA-enabled NVIDIA GPU environment with enough free VRAM for the selected model and runtime overhead.
