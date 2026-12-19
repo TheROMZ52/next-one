@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "status": "candidates_not_benchmarked",
+  "candidates": [
+    {
+      "id": "smollm2_135m_instruct",
+      "repo_id": "HuggingFaceTB/SmolLM2-135M-Instruct",
+      "parameters": "135M",
+      "license": "apache-2.0",
+      "role": "small_footprint_baseline",
+      "enable_thinking": null,
+      "notes": "Very small baseline. Official model card says SmolLM2 primarily understands and generates English; Persian quality must be measured and is not assumed."
+    },
+    {
+      "id": "qwen3_06b",
+      "repo_id": "Qwen/Qwen3-0.6B",
+      "parameters": "0.6B",
+      "license": "apache-2.0",
+      "role": "multilingual_candidate",
+      "enable_thinking": false,
+      "minimum_transformers_version": "4.51.0",
+      "context_length": 32768,
+      "notes": "Official model card reports support for 100+ languages and dialects and pretraining plus post-training. Persian is not explicitly named in the model card; benchmark before selecting."
+    },
+    {
+      "id": "qwen25_05b_instruct",
+      "repo_id": "Qwen/Qwen2.5-0.5B-Instruct",
+      "parameters": "0.49B",
+      "license": "apache-2.0",
+      "role": "optional_comparison",
+      "enable_thinking": null,
+      "minimum_transformers_version": "4.37.0",
+      "context_length": 32768,
+      "notes": "Instruction-tuned multilingual comparison point. Official card reports more than 29 languages but does not explicitly name Persian."
+    }
+  ],
+  "evaluation": {
+    "dataset": "data/eval/one_next_eval_v0.1.jsonl",
+    "held_out": true,
+    "default_max_new_tokens": 180,
+    "default_temperature": 0.7,
+    "default_top_p": 0.8,
+    "default_top_k": 20,
+    "default_seed": 42,
+    "use_reference_answer_as_model_input": false
+  }
+}
