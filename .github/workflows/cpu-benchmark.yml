@@ -3,16 +3,6 @@ name: One Next CPU Benchmark
 on:
   workflow_dispatch:
     inputs:
-      model:
-        description: Candidate model to evaluate
-        type: choice
-        required: true
-        default: all
-        options:
-          - all
-          - qwen3
-          - qwen25
-          - smollm2
       sample_count:
         description: Number of held-out conversations (CPU runs can be slow)
         type: choice
@@ -48,8 +38,6 @@ jobs:
           - key: smollm2
             label: SmolLM2 135M
             model_id: HuggingFaceTB/SmolLM2-135M-Instruct
-    if: inputs.model == 'all' || inputs.model == matrix.key
-
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
