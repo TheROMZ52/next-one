@@ -1,0 +1,113 @@
+name: One Next CPU Benchmark
+
+on:
+  workflow_dispatch:
+    inputs:
+      model:
+        description: Candidate model to evaluate
+        type: choice
+        required: true
+        default: all
+        options:
+          - all
+          - qwen3
+          - qwen25
+          - smollm2
+      sample_count:
+        description: Number of held-out conversations (CPU runs can be slow)
+        type: choice
+        required: true
+        default: "4"
+        options:
+          - "4"
+          - "20"
+          - "100"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: one-next-cpu-benchmark-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  benchmark:
+    name: ${{ matrix.label }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - key: qwen3
+            label: Qwen3 0.6B
+            model_id: Qwen/Qwen3-0.6B
+          - key: qwen25
+            label: Qwen2.5 0.5B
+            model_id: Qwen/Qwen2.5-0.5B-Instruct
+          - key: smollm2
+            label: SmolLM2 135M
+            model_id: HuggingFaceTB/SmolLM2-135M-Instruct
+    if: inputs.model == 'all' || inputs.model == matrix.key
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+
+      - name: Install CPU dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install torch --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install "transformers>=4.51.0" accelerate
+
+      - name: Show runner resources
+        run: |
+          python - <<'PY'
+          import os, platform, torch
+          print("Platform:", platform.platform())
+          print("CPU count:", os.cpu_count())
+          print("PyTorch:", torch.__version__)
+          print("CUDA available:", torch.cuda.is_available())
+          PY
+          df -h .
+
+      - name: Run held-out evaluation
+        env:
+          HF_HOME: ${{ runner.temp }}/huggingface
+        run: |
+          mkdir -p outputs/github-actions
+          python scripts/run_baseline_eval.py \
+            --model "${{ matrix.model_id }}" \
+            --input data/eval/one_next_eval_v0.2.jsonl \
+            --output "outputs/github-actions/${{ matrix.key }}.jsonl" \
+            --device cpu \
+            --max-new-tokens 96 \
+            --temperature 0.7 \
+            --top-p 0.8 \
+            --top-k 20 \
+            --seed 42 \
+            --limit "${{ inputs.sample_count }}"
+
+      - name: Create human scoring sheet
+        if: always()
+        run: |
+          if [ -s "outputs/github-actions/${{ matrix.key }}.jsonl" ]; then
+            python scripts/create_score_sheet.py \
+              "outputs/github-actions/${{ matrix.key }}.jsonl" \
+              --output "outputs/github-actions/${{ matrix.key }}-scores.csv"
+          fi
+
+      - name: Upload predictions and scores
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: one-next-${{ matrix.key }}-cpu
+          path: outputs/github-actions/
+          if-no-files-found: warn
+          retention-days: 14
