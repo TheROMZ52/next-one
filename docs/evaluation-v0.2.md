@@ -52,3 +52,7 @@ The summary reports category-level means and a total out of 10. Do not rely on t
 ## Status
 
 This is a draft evaluation set. It has not yet been human-approved, run as a full benchmark, or used for training. The earlier four-prompt CPU smoke test remains a separate pilot and must not be mixed into v0.2 scores.
+
+## Review log
+
+See [evaluation-v0.2-review.md](./evaluation-v0.2-review.md) for the content-review scope, two reference-answer refinements, remaining limitations, and approval status.
