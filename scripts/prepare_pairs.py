@@ -7,8 +7,8 @@ from pathlib import Path
 def normalize_fa(value):
     text = str(value)
     text = text.replace("ي", "ی").replace("ك", "ک")
-    text = re.sub(r"[ \\t]+", " ", text)
-    text = re.sub(r"\\n{3,}", "\\n\\n", text)
+    text = re.sub(r"[ \t]+", " ", text)
+    text = re.sub(r"\n{3,}", "\n\n", text)
     return text.strip()
 
 
@@ -85,7 +85,7 @@ def main():
                     {"role": "assistant", "content": answer},
                 ]
             }
-            output.write(json.dumps(item, ensure_ascii=False) + "\\n")
+            output.write(json.dumps(item, ensure_ascii=False) + "\n")
             written += 1
 
     print(f"Input records: {len(records)}")
