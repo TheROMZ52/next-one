@@ -36,4 +36,4 @@ Both candidates use the same v0.2 held-out dataset and generation settings:
 - top-k: 20
 - thinking: disabled by the evaluation script
 
-This is inference-only benchmarking. It does not fine-tune either model. The evaluation records are still marked draft, so results are exploratory until the prompts and references are human-reviewed. Do not select a final base model from a four-sample smoke test alone.
+This is inference-only benchmarking. It does not fine-tune either model. The evaluation records are still marked draft, so results are exploratory until the prompts and references are human-reviewed. Do not select a final base model from the five-sample smoke test alone.
