@@ -12,12 +12,14 @@ def test_health_does_not_expose_secrets(monkeypatch):
     assert response.status_code == 200
     assert response.json() == {
         "status": "ok",
+        "demo_mode": False,
         "provider_configured": False,
         "model_configured": False,
     }
 
 
 def test_chat_requires_server_side_provider_config(monkeypatch):
+    monkeypatch.delenv("DEMO_MODE", raising=False)
     monkeypatch.delenv("OPENAI_API_KEY", raising=False)
     monkeypatch.delenv("MODEL_ID", raising=False)
     response = client.post(
@@ -35,6 +37,7 @@ def test_homepage_is_served():
 
 
 def test_chat_uses_mocked_provider_and_returns_answer(monkeypatch):
+    monkeypatch.delenv("DEMO_MODE", raising=False)
     monkeypatch.setenv("OPENAI_API_KEY", "test-token")
     monkeypatch.setenv("MODEL_ID", "Qwen/Qwen3.5-9B")
     monkeypatch.setenv("OPENAI_BASE_URL", "https://router.huggingface.co/v1")
@@ -94,6 +97,7 @@ def test_chat_uses_mocked_provider_and_returns_answer(monkeypatch):
 def test_chat_maps_provider_rate_limit_to_safe_error(monkeypatch):
     import httpx
 
+    monkeypatch.delenv("DEMO_MODE", raising=False)
     monkeypatch.setenv("OPENAI_API_KEY", "test-token")
     monkeypatch.setenv("MODEL_ID", "Qwen/Qwen3.5-9B")
 
@@ -130,3 +134,23 @@ def test_chat_maps_provider_rate_limit_to_safe_error(monkeypatch):
     assert response.status_code == 502
     assert "محدودیت درخواست" in response.json()["detail"]
     assert "test-token" not in response.text
+
+
+
+def test_demo_mode_works_without_credentials_and_makes_no_provider_call(monkeypatch):
+    monkeypatch.setenv("DEMO_MODE", "1")
+    monkeypatch.delenv("OPENAI_API_KEY", raising=False)
+    monkeypatch.delenv("MODEL_ID", raising=False)
+
+    response = client.post(
+        "/api/chat",
+        json={"messages": [{"role": "user", "content": "سلام وان نکس"}]},
+    )
+
+    assert response.status_code == 200
+    assert response.json()["model"] == "demo/mock"
+    assert "سلام وان نکس" in response.json()["answer"]
+    assert "پاسخ نمایشی" in response.json()["answer"]
+
+    health = client.get("/api/health")
+    assert health.json()["demo_mode"] is True
