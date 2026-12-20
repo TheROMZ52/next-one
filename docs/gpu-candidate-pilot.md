@@ -20,7 +20,7 @@ Qwen3 4B needs substantially more GPU memory than Qwen3 1.7B. Use a GPU with eno
 1. Open the repository's **Actions** tab.
 2. Select **One Next GPU Candidate Pilot**.
 3. Choose **Run workflow**.
-4. Start with 4 samples to validate the runner and model loading. Choose 20 for a broader pilot or 100 for the full held-out set.
+4. Start with 5 samples (one per evaluation category) to validate the runner and model loading. Choose 20 for four per category or 100 for the full held-out set. The workflow uses deterministic category-balanced sampling.
 5. Download both model artifacts after successful completion.
 
 The two models run sequentially (`max-parallel: 1`) to avoid competing for the same GPU memory. Each artifact contains JSONL predictions and a CSV scoring sheet.
