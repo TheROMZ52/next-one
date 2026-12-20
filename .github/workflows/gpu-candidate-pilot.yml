@@ -7,9 +7,9 @@ on:
         description: Number of held-out conversations per model
         type: choice
         required: true
-        default: "4"
+        default: "5"
         options:
-          - "4"
+          - "5"
           - "20"
           - "100"
 
@@ -82,7 +82,7 @@ jobs:
             --top-p 0.8 \
             --top-k 20 \
             --seed 42 \
-            --limit "${{ inputs.sample_count }}"
+            --stratified-limit "${{ inputs.sample_count }}"
 
       - name: Create human scoring sheet
         if: always()
