@@ -33,4 +33,4 @@ jobs:
       - name: Compile backend
         run: python -m py_compile demo/app.py
       - name: Run API smoke tests
-        run: pytest -q tests/test_demo_api.py
+        run: python -m pytest -q tests/test_demo_api.py
