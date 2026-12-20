@@ -79,5 +79,5 @@ class OneNextApiTests(AioHTTPTestCase):
         self.assertEqual(response.status, 400)
 
 
-if __ (name__ == "__main__"):
+if __name__ == "__main__":
     unittest.main()
