@@ -6,20 +6,21 @@
   <meta name="theme-color" content="#090d18">
   <title>وان نکس | One Next</title>
   <style>
-    :root{color-scheme:dark;--bg:#090d18;--panel:#101827;--panel2:#151f31;--line:#25334a;--text:#edf3ff;--muted:#91a0b8;--accent:#8b7cff;--accent2:#4dd7c8}
+    :root{color-scheme:dark;--bg:#090d18;--panel:#101827;--line:#25334a;--text:#edf3ff;--muted:#91a0b8;--accent:#8b7cff}
     *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#20274c 0,transparent 55%),var(--bg);color:var(--text);font-family:Tahoma,Arial,sans-serif;min-height:100vh}
     .shell{max-width:920px;margin:auto;min-height:100vh;display:flex;flex-direction:column;padding:22px}
-    header{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);padding:8px 2px 18px}
-    .brand{display:flex;align-items:center;gap:12px}.logo{width:42px;height:42px;border-radius:14px;background:linear-gradient(135deg,var(--accent),#4c9dff);display:grid;place-items:center;font-size:23px;font-weight:bold;box-shadow:0 8px 28px #7569ff44}
-    h1{font-size:18px;margin:0 0 5px}.tag{font-size:11px;color:var(--muted);direction:ltr;text-align:right;letter-spacing:.3px}
+    header{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);padding:8px 2px 18px;gap:12px}
+    .brand{display:flex;align-items:center;gap:12px}.logo{width:42px;height:42px;border-radius:14px;background:linear-gradient(135deg,#8b7cff,#4c9dff);display:grid;place-items:center;font-size:23px;font-weight:bold}
+    h1{font-size:18px;margin:0 0 5px}.tag{font-size:11px;color:var(--muted);direction:ltr;text-align:right}
     .status{font-size:11px;color:var(--muted);display:flex;align-items:center;gap:7px}.dot{width:7px;height:7px;border-radius:50%;background:#e2a84b}.dot.ready{background:#4dd7a0}
-    main{flex:1;display:flex;flex-direction:column;min-height:0}.welcome{text-align:center;margin:auto 0;padding:48px 10px}.orb{width:76px;height:76px;border-radius:25px;margin:0 auto 22px;background:linear-gradient(145deg,#8b7cff33,#4dd7c822);border:1px solid #8b7cff66;display:grid;place-items:center;font-size:34px}
+    main{flex:1;display:flex;flex-direction:column;min-height:0}.welcome{text-align:center;margin:auto 0;padding:48px 10px}.orb{width:76px;height:76px;border-radius:25px;margin:0 auto 22px;background:#8b7cff22;border:1px solid #8b7cff66;display:grid;place-items:center;font-size:34px}
     .welcome h2{font-size:25px;margin:0 0 12px}.welcome p{color:var(--muted);font-size:14px;line-height:2;margin:0 auto;max-width:480px}
-    .messages{display:flex;flex-direction:column;gap:16px;padding:24px 0;flex:1}.message{max-width:82%;padding:14px 17px;border:1px solid var(--line);border-radius:18px;line-height:1.95;font-size:14px;white-space:pre-wrap;overflow-wrap:anywhere}.message.user{align-self:flex-start;background:#252344;border-color:#494278;border-bottom-right-radius:5px}.message.assistant{align-self:flex-end;background:var(--panel);border-bottom-left-radius:5px}.message.error{border-color:#874b55;color:#ffc2c9}
-    .composer{position:sticky;bottom:0;background:linear-gradient(transparent,var(--bg) 20%);padding:18px 0 6px}.inputbox{display:flex;align-items:flex-end;gap:10px;padding:10px;background:var(--panel);border:1px solid var(--line);border-radius:18px;box-shadow:0 14px 40px #0005}.inputbox:focus-within{border-color:#7569ff99}
-    textarea{flex:1;resize:none;max-height:160px;min-height:44px;background:transparent;border:0;outline:0;color:var(--text);font:14px/1.8 Tahoma,Arial,sans-serif;padding:9px}.send{border:0;border-radius:12px;width:44px;height:44px;background:linear-gradient(135deg,var(--accent),#5c8cff);color:white;font-size:20px;cursor:pointer}.send:disabled{opacity:.45;cursor:not-allowed}.hint{text-align:center;color:#71809a;font-size:10px;margin-top:10px}
-    .actions{display:flex;gap:8px}.clear{background:transparent;color:var(--muted);border:1px solid var(--line);border-radius:10px;padding:8px 11px;font:11px Tahoma;cursor:pointer}
-    @media(max-width:600px){.shell{padding:14px}.message{max-width:94%}.welcome h2{font-size:21px}}
+    .messages{display:flex;flex-direction:column;gap:16px;padding:24px 0;flex:1}.message{max-width:86%;padding:14px 17px;border:1px solid var(--line);border-radius:18px;line-height:1.95;font-size:14px;overflow-wrap:anywhere}.message.user{align-self:flex-start;background:#252344;border-color:#494278;border-bottom-right-radius:5px;white-space:pre-wrap}.message.assistant{align-self:flex-end;background:var(--panel);border-bottom-left-radius:5px}.message.error{border-color:#874b55;color:#ffc2c9;white-space:pre-wrap}
+    .message p{margin:0 0 10px}.message p:last-child{margin-bottom:0}.message pre{direction:ltr;text-align:left;white-space:pre;overflow:auto;background:#080d16;padding:12px;border-radius:10px}.message code{font-family:Consolas,monospace;background:#252d40;padding:2px 5px;border-radius:5px}.message pre code{background:transparent;padding:0}.message ul,.message ol{padding-right:24px}.message strong{color:#fff}.meta{font-size:10px;color:var(--muted);margin-top:9px;border-top:1px solid #ffffff12;padding-top:6px;direction:ltr;text-align:left}
+    .composer{position:sticky;bottom:0;background:linear-gradient(transparent,var(--bg) 20%);padding:18px 0 6px}.inputbox{display:flex;align-items:flex-end;gap:10px;padding:10px;background:var(--panel);border:1px solid var(--line);border-radius:18px}.inputbox:focus-within{border-color:#7569ff99}
+    textarea{flex:1;resize:none;max-height:160px;min-height:44px;background:transparent;border:0;outline:0;color:var(--text);font:14px/1.8 Tahoma,Arial,sans-serif;padding:9px}.send{border:0;border-radius:12px;width:44px;height:44px;background:linear-gradient(135deg,#8b7cff,#5c8cff);color:white;font-size:20px;cursor:pointer}.send:disabled{opacity:.45;cursor:not-allowed}.hint{text-align:center;color:#71809a;font-size:10px;margin-top:10px}
+    .actions{display:flex;gap:8px;align-items:center}.clear{background:transparent;color:var(--muted);border:1px solid var(--line);border-radius:10px;padding:8px 11px;font:11px Tahoma;cursor:pointer}
+    @media(max-width:600px){.shell{padding:14px}.message{max-width:96%}.welcome h2{font-size:21px}.status{max-width:110px}}
   </style>
 </head>
 <body>
@@ -38,83 +39,51 @@
   </form>
 </div>
 <script>
-  const input=document.getElementById('prompt');
-  const send=document.getElementById('sendBtn');
-  const messagesEl=document.getElementById('messages');
-  const welcome=document.getElementById('welcome');
-  const history=[];
-  let busy=false;
-
-  function addMessage(role,text,error=false){
-    welcome.hidden=true;
-    const el=document.createElement('div');
-    el.className='message '+role+(error?' error':'');
-    el.textContent=text;
-    messagesEl.appendChild(el);
-    window.scrollTo({top:document.body.scrollHeight,behavior:'smooth'});
-    return el;
+  const input=document.getElementById('prompt'),send=document.getElementById('sendBtn');
+  const messagesEl=document.getElementById('messages'),welcome=document.getElementById('welcome');
+  const history=[];let busy=false;
+  function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+  function renderMarkdown(raw){
+    const safe=escapeHtml(raw||'');const blocks=[];
+    let text=safe.replace(/```([\w+-]*)\n([\s\S]*?)```/g,(_,lang,code)=>{blocks.push('<pre><code>'+code.replace(/\n$/,'')+'</code></pre>');return '\u0000'+(blocks.length-1)+'\u0000';});
+    text=text.split(/\n{2,}/).map(part=>{
+      const token=part.match(/^\u0000(\d+)\u0000$/);if(token)return blocks[Number(token[1])];
+      if(/^\s*[-*] /m.test(part))return '<ul>'+part.split('\n').map(line=>line.replace(/^\s*[-*] /,'').trim()).filter(Boolean).map(line=>'<li>'+inline(line)+'</li>').join('')+'</ul>';
+      if(/^\s*\d+\. /m.test(part))return '<ol>'+part.split('\n').map(line=>line.replace(/^\s*\d+\. /,'').trim()).filter(Boolean).map(line=>'<li>'+inline(line)+'</li>').join('')+'</ol>';
+      return '<p>'+part.split('\n').map(inline).join('<br>')+'</p>';
+    }).join('');
+    return text;
   }
-
+  function inline(s){return s.replace(/`([^`]+)`/g,'<code>$1</code>').replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>').replace(/\*(.+?)\*/g,'<em>$1</em>');}
+  function addMessage(role,text,error=false){
+    welcome.hidden=true;const el=document.createElement('div');el.className='message '+role+(error?' error':'');
+    if(role==='assistant'&&!error)el.innerHTML=renderMarkdown(text);else el.textContent=text;
+    messagesEl.appendChild(el);window.scrollTo({top:document.body.scrollHeight,behavior:'smooth'});return el;
+  }
   async function sendMessage(){
-    const text=input.value.trim();
-    if(!text||busy)return;
-    busy=true;
-    send.disabled=true;
-    history.push({role:'user',content:text});
-    addMessage('user',text);
-    input.value='';
-    input.style.height='auto';
+    const text=input.value.trim();if(!text||busy)return;busy=true;send.disabled=true;
+    history.push({role:'user',content:text});addMessage('user',text);input.value='';input.style.height='auto';
     const pending=addMessage('assistant','در حال دریافت پاسخ...');
     try{
-      const response=await fetch('/api/chat',{
-        method:'POST',
-        headers:{'Content-Type':'application/json'},
-        body:JSON.stringify({messages:history})
-      });
+      const response=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({messages:history})});
       const data=await response.json();
-      if(!response.ok)throw new Error(data.detail||data.error||'خطای نامشخص');
-      pending.textContent=data.answer||'پاسخی از سرور دریافت نشد.';
+      if(!response.ok){const err=data.error||{};throw new Error(err.detail||data.detail||'خطای نامشخص');}
+      pending.innerHTML=renderMarkdown(data.answer||'پاسخی از سرور دریافت نشد.');
+      const meta=document.createElement('div');meta.className='meta';meta.textContent='MODEL: '+(data.model||'unknown')+' · '+(data.provider||'provider');pending.appendChild(meta);
       if(data.answer)history.push({role:'assistant',content:data.answer});
-    }catch(err){
-      pending.textContent='خطا در ارسال: '+(err.message||'اتصال برقرار نشد');
-      pending.classList.add('error');
-      history.pop();
-    }finally{
-      busy=false;
-      send.disabled=false;
-      input.focus();
-    }
+    }catch(err){pending.textContent='خطا در ارسال: '+(err.message||'اتصال برقرار نشد');pending.classList.add('error');history.pop();}
+    finally{busy=false;send.disabled=false;input.focus();}
   }
-
   send.addEventListener('click',sendMessage);
-  input.addEventListener('input',()=>{
-    input.style.height='auto';
-    input.style.height=Math.min(input.scrollHeight,160)+'px';
-  });
-  input.addEventListener('keydown',e=>{
-    if(e.key==='Enter'&&!e.shiftKey){
-      e.preventDefault();
-      sendMessage();
-    }
-  });
-  document.getElementById('clearBtn').addEventListener('click',()=>{
-    history.length=0;
-    messagesEl.replaceChildren();
-    welcome.hidden=false;
-    input.focus();
-  });
+  input.addEventListener('input',()=>{input.style.height='auto';input.style.height=Math.min(input.scrollHeight,160)+'px';});
+  input.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();sendMessage();}});
+  document.getElementById('clearBtn').addEventListener('click',()=>{history.length=0;messagesEl.replaceChildren();welcome.hidden=false;input.focus();});
   async function checkHealth(){
-    try{
-      const r=await fetch('/api/health');
-      const d=await r.json();
-      const ready=d.demo_mode||(d.provider_configured&&d.model_configured);
+    try{const r=await fetch('/api/health');const d=await r.json();const ready=d.demo_mode||(d.provider_configured&&d.model_configured);
       document.getElementById('statusDot').classList.toggle('ready',ready);
       document.getElementById('statusText').textContent=d.demo_mode?'حالت نمایشی':(ready?'آماده اتصال':'نیازمند تنظیم مدل');
-    }catch{
-      document.getElementById('statusText').textContent='سرور در دسترس نیست';
-    }
+    }catch{document.getElementById('statusText').textContent='سرور در دسترس نیست';}
   }
   checkHealth();
 </script>
-</body>
-</html>
+</body></html>
