@@ -7,7 +7,7 @@ import torch
 from transformers import AutoModelForCausalLM, AutoTokenizer
 
 
-def read_records(path, limit=None):
+def read_records(path, limit=None, stratified=False):
     records = []
     with path.open(encoding="utf-8") as source:
         for line_number, raw in enumerate(source, start=1):
@@ -32,9 +32,26 @@ def read_records(path, limit=None):
                 "prompt_messages": messages[:-1],
                 "reference": messages[-1]["content"],
             })
-            if limit is not None and len(records) >= limit:
-                break
-    return records
+    if limit is None:
+        return records
+    if not stratified:
+        return records[:limit]
+    groups = {}
+    for record in records:
+        groups.setdefault(record["category"], []).append(record)
+    selected = []
+    depth = 0
+    categories = sorted(groups)
+    while len(selected) < limit:
+        added = False
+        for category in categories:
+            if depth < len(groups[category]) and len(selected) < limit:
+                selected.append(groups[category][depth])
+                added = True
+        if not added:
+            break
+        depth += 1
+    return selected
 
 
 def choose_device(name):
@@ -79,6 +96,7 @@ def main():
     parser.add_argument("--top-k", type=int, default=20)
     parser.add_argument("--seed", type=int, default=42)
     parser.add_argument("--limit", type=int)
+    parser.add_argument("--stratified-limit", type=int, help="Select a category-balanced subset of this total size")
     parser.add_argument("--overwrite", action="store_true")
     args = parser.parse_args()
 
@@ -91,7 +109,15 @@ def main():
     if args.output.exists() and not args.overwrite:
         raise SystemExit(f"Output already exists: {args.output} (pass --overwrite to replace it)")
 
-    records = read_records(args.input, args.limit)
+    if args.limit is not None and args.stratified_limit is not None:
+        raise SystemExit("Use only one of --limit or --stratified-limit")
+    if args.stratified_limit is not None and args.stratified_limit < 1:
+        raise SystemExit("--stratified-limit must be positive")
+    records = read_records(
+        args.input,
+        args.stratified_limit if args.stratified_limit is not None else args.limit,
+        stratified=args.stratified_limit is not None,
+    )
     if not records:
         raise SystemExit("No evaluation records found")
 
