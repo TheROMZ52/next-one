@@ -55,7 +55,7 @@ async def chat(payload: ChatRequest):
         )
         return {
             "answer": (
-                f"پیامت دریافت شد: «{last_user_message[:1000]}»\\n\\n"
+                f"پیامت دریافت شد: «{last_user_message[:1000]}»\n\n"
                 "این یک پاسخ نمایشی است؛ هنوز به مدل واقعی وصل نشده‌ام."
             ),
             "model": "demo/mock",
