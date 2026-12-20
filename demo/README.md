@@ -4,7 +4,24 @@ This is the first usable product layer for One Next. It provides a Persian RTL c
 
 It does **not** train or fine-tune a model. The provider and model are configured on the server, so API credentials are never sent to the browser.
 
-## Run locally
+## Run locally without a provider (free demo mode)
+
+Set `DEMO_MODE=1`. The backend returns a clearly labeled mock response and makes no external API request. No token or provider account is needed for this UI/API smoke test.
+
+PowerShell:
+
+```powershell
+$env:DEMO_MODE="1"
+uvicorn app:app --app-dir demo --host 127.0.0.1 --port 8000
+```
+
+Linux/macOS:
+
+```bash
+DEMO_MODE=1 uvicorn app:app --app-dir demo --host 127.0.0.1 --port 8000
+```
+
+## Run with a hosted model
 
 From the repository root:
 
@@ -16,10 +33,10 @@ pip install -r demo/requirements.txt
 
 On Windows PowerShell, activate with `.venv\Scripts\Activate.ps1`.
 
-Set these environment variables before starting the server:
+Set `DEMO_MODE=0`, then set these environment variables before starting the server:
 
 - `OPENAI_BASE_URL`: Hugging Face router base URL: `https://router.huggingface.co/v1`.
-- `OPENAI_API_KEY`: a Hugging Face access token with the minimum permissions required for inference. Keep it server-side; never paste it into chat or commit it.
+- `OPENAI_API_KEY`: a Hugging Face access token with the minimum permissions required for inference. Keep it server-side; never paste it into chat or commit it. Provider requests may incur usage charges.
 - `MODEL_ID`: `Qwen/Qwen3.5-9B` (currently listed with Inference Providers; availability and provider pricing can change).
 
 Then run:
