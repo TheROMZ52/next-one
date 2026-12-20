@@ -33,7 +33,7 @@
     <section class="messages" id="messages" aria-live="polite"></section>
   </main>
   <form class="composer" id="chatForm">
-    <div class="inputbox"><textarea id="prompt" rows="1" placeholder="پیامت رو اینجا بنویس..." autocomplete="off"></textarea><button class="send" id="sendBtn" type="submit" aria-label="ارسال">➤</button></div>
+    <div class="inputbox"><textarea id="prompt" rows="1" placeholder="پیامت رو اینجا بنویس..." autocomplete="off"></textarea><button class="send" id="sendBtn" type="button" aria-label="ارسال">➤</button></div>
     <div class="hint">وان نکس ممکن است اشتباه کند؛ پاسخ‌های مهم را بررسی کن.</div>
   </form>
 </div>
@@ -44,6 +44,7 @@
   function addMessage(role,text,error=false){welcome.hidden=true;const el=document.createElement('div');el.className='message '+role+(error?' error':'');el.textContent=text;messagesEl.appendChild(el);window.scrollTo({top:document.body.scrollHeight,behavior:'smooth'});return el}
   async function checkHealth(){try{const r=await fetch('/api/health');const d=await r.json();const ready=d.demo_mode||(d.provider_configured&&d.model_configured);document.getElementById('statusDot').classList.toggle('ready',ready);document.getElementById('statusText').textContent=d.demo_mode?'حالت نمایشی':(ready?'آماده اتصال':'نیازمند تنظیم مدل')} }catch{document.getElementById('statusText').textContent='سرور در دسترس نیست'}}
   form.addEventListener('submit',async e=>{e.preventDefault();const text=input.value.trim();if(!text||send.disabled)return;history.push({role:'user',content:text});addMessage('user',text);input.value='';input.style.height='auto';send.disabled=true;const pending=addMessage('assistant','در حال دریافت پاسخ...');try{const response=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({messages:history})});const data=await response.json();if(!response.ok)throw new Error(data.detail||'خطای نامشخص');pending.textContent=data.answer;history.push({role:'assistant',content:data.answer})}catch(err){pending.textContent=err.message;pending.classList.add('error');history.pop()}finally{send.disabled=false;input.focus()}});
+  send.addEventListener('click',()=>form.requestSubmit());
   input.addEventListener('input',()=>{input.style.height='auto';input.style.height=Math.min(input.scrollHeight,160)+'px'});
   input.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();form.requestSubmit()}});
   document.getElementById('clearBtn').addEventListener('click',()=>{history.length=0;messagesEl.replaceChildren();welcome.hidden=false;input.focus()});
