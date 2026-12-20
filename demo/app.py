@@ -47,7 +47,7 @@ async def health():
 async def chat(payload: ChatRequest):
     api_key = os.getenv("OPENAI_API_KEY", "").strip()
     model = os.getenv("MODEL_ID", "").strip()
-    base_url = os.getenv("OPENAI_BASE_URL", "https://api.openai.com/v1").strip().rstrip("/")
+    base_url = os.getenv("OPENAI_BASE_URL", "https://router.huggingface.co/v1").strip().rstrip("/")
 
     if not api_key or not model:
         raise HTTPException(
