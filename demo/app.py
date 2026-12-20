@@ -36,8 +36,10 @@ async def home():
 
 @app.get("/api/health")
 async def health():
+    demo_mode = os.getenv("DEMO_MODE", "").strip().lower() in {"1", "true", "yes"}
     return {
         "status": "ok",
+        "demo_mode": demo_mode,
         "provider_configured": bool(os.getenv("OPENAI_API_KEY")),
         "model_configured": bool(os.getenv("MODEL_ID")),
     }
@@ -45,6 +47,20 @@ async def health():
 
 @app.post("/api/chat")
 async def chat(payload: ChatRequest):
+    demo_mode = os.getenv("DEMO_MODE", "").strip().lower() in {"1", "true", "yes"}
+    if demo_mode:
+        last_user_message = next(
+            (message.content for message in reversed(payload.messages) if message.role == "user"),
+            "",
+        )
+        return {
+            "answer": (
+                f"پیامت دریافت شد: «{last_user_message[:1000]}»\\n\\n"
+                "این یک پاسخ نمایشی است؛ هنوز به مدل واقعی وصل نشده‌ام."
+            ),
+            "model": "demo/mock",
+        }
+
     api_key = os.getenv("OPENAI_API_KEY", "").strip()
     model = os.getenv("MODEL_ID", "").strip()
     base_url = os.getenv("OPENAI_BASE_URL", "https://router.huggingface.co/v1").strip().rstrip("/")
