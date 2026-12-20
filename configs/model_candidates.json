@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "status": "candidates_not_benchmarked",
+  "status": "new_candidates_ready_for_gpu_pilot",
   "candidates": [
     {
       "id": "smollm2_135m_instruct",
@@ -10,6 +10,28 @@
       "role": "small_footprint_baseline",
       "enable_thinking": null,
       "notes": "Very small baseline. Official model card says SmolLM2 primarily understands and generates English; Persian quality must be measured and is not assumed."
+    },
+    {
+      "id": "qwen3_17b",
+      "repo_id": "Qwen/Qwen3-1.7B",
+      "parameters": "1.7B",
+      "license": "apache-2.0",
+      "role": "new_primary_efficiency_candidate",
+      "enable_thinking": false,
+      "minimum_transformers_version": "4.51.0",
+      "context_length": 32768,
+      "notes": "New candidate for Persian-capable multilingual evaluation. Run the same held-out prompts and human rubric; no quality selection has been made yet."
+    },
+    {
+      "id": "qwen3_4b",
+      "repo_id": "Qwen/Qwen3-4B",
+      "parameters": "4.0B",
+      "license": "apache-2.0",
+      "role": "new_primary_quality_candidate",
+      "enable_thinking": false,
+      "minimum_transformers_version": "4.51.0",
+      "context_length": 32768,
+      "notes": "Larger multilingual candidate. Requires a CUDA GPU with sufficient VRAM; evaluate before deciding whether its quality gain justifies deployment cost."
     },
     {
       "id": "qwen3_06b",
@@ -42,7 +64,9 @@
     "default_top_p": 0.8,
     "default_top_k": 20,
     "default_seed": 42,
-    "use_reference_answer_as_model_input": false
+    "use_reference_answer_as_model_input": false,
+    "gpu_pilot_dataset": "data/eval/one_next_eval_v0.2.jsonl",
+    "gpu_pilot_default_sample_count": 4
   },
   "pilot_results": {
     "date": "2026-12-19",
@@ -51,6 +75,8 @@
     "report": "docs/persian-baseline-pilot.md",
     "leading_candidate": "Qwen/Qwen3-0.6B",
     "warning": "Qwen3 showed factual and instruction-following failures; do not fine-tune or ship based on this pilot.",
-    "full_evaluation_required": true
+    "full_evaluation_required": true,
+    "new_candidates_status": "not_run",
+    "new_candidates_workflow": ".github/workflows/gpu-candidate-pilot.yml"
   }
 }
